@@ -1,9 +1,27 @@
-// Quality gate for the buyer guides added in November 2026. Run: node_modules/.bin/tsx scripts/check-guides.ts [slug-fragment]
+// Quality gate for the buyer guides. Posts in NEW were added on 2026-11-30; the rest on 2026-11-26. Run: node_modules/.bin/tsx scripts/check-guides.ts [slug-fragment]
 import { readFileSync, readdirSync } from "node:fs";
 import { POSTS, wordCount } from "../src/blog/posts";
 import { POST_SOURCES } from "../src/sources";
 
-const GUIDES: Record<string, "cost" | "rules"> = {
+type Kind = "cost" | "rules" | "guide" | "news";
+const NEW: Record<string, Kind> = {
+  "google-november-2026-core-update-uae-businesses": "news",
+  "google-ai-mode-ads-uae-advertisers": "guide",
+  "google-business-profile-offers-ai-answers": "guide",
+  "get-more-google-reviews-dubai": "guide",
+  "marketing-new-company-dubai-first-90-days": "guide",
+  "in-house-marketer-vs-agency-vs-freelancer-dubai": "guide",
+  "uae-music-licensing-business-social-media-video": "rules",
+  "uae-pdpl-marketing-consent-guide": "rules",
+  "ramadan-2027-marketing-plan-uae": "guide",
+  "uae-marketing-calendar-2027": "guide",
+  "chatgpt-ads-uae-guide": "guide",
+  "whatsapp-marketing-rules-uae": "rules",
+  "social-media-management-cost-dubai": "cost",
+  "marketing-budget-2027-uae-plan": "guide",
+};
+const GUIDES: Record<string, Kind> = {
+  ...NEW,
   "seo-cost-dubai": "cost",
   "website-cost-dubai": "cost",
   "google-ads-cost-dubai": "cost",
@@ -24,14 +42,16 @@ for (const [slug, kind] of Object.entries(GUIDES)) {
   const errs: string[] = [];
   const e = (c: boolean, m: string) => { if (!c) errs.push(m); };
   const wc = wordCount(p);
-  e(wc >= 1500 && wc <= 2500, `word count ${wc} (need 1500-2500)`);
+  const [lo, hi] = kind === "news" ? [900, 1500] : [1500, 2500];
+  e(wc >= lo && wc <= hi, `word count ${wc} (need ${lo}-${hi})`);
   e(!!p.seoTitle && p.seoTitle.length <= 58 && p.seoTitle !== p.title, "seoTitle required, max 58 chars, different from title");
   e(p.title.length <= 95, "title max 95 chars");
   e(p.description.length >= 120 && p.description.length <= 158, `description ${p.description.length} chars (120-158)`);
-  e(p.date === "2026-11-26" && p.updated === "2026-11-26", "date and updated must be 2026-11-26");
+  const day = slug in NEW ? "2026-11-30" : "2026-11-26";
+  e(p.date === day && p.updated === day, `date and updated must be ${day}`);
   e(p.answer.split(/\s+/).length >= 45 && p.answer.split(/\s+/).length <= 95, "answer 45-95 words");
   const h2 = p.body.filter((b) => b.t === "h2") as { text: string; id: string }[];
-  e(h2.length >= 6, `h2 count ${h2.length} (need 6+)`);
+  e(h2.length >= (kind === "news" ? 4 : 6), `h2 count ${h2.length} (need ${kind === "news" ? 4 : 6}+)`);
   e(new Set(h2.map((h) => h.id)).size === h2.length && new Set(h2.map((h) => h.text.toLowerCase())).size === h2.length, "h2 ids and texts must be unique");
   e(!h2.some((h) => /^(frequently asked questions|short answer|key takeaways|sources and further reading|keep reading)$/i.test(h.text)), "h2 must not reuse template headings");
   e(p.body[0]?.t === "p", "first block must be a paragraph");
@@ -52,7 +72,7 @@ for (const [slug, kind] of Object.entries(GUIDES)) {
   if (kind === "cost") {
     e(/\bAED\b/.test(all), "cost guides must give ranges in AED");
     e(/published|estimate/i.test(all) && /not (an? )?(SEODXB|our) (price|quote|rate)/i.test(all), 'cost guides must say figures are published estimates and "not SEODXB prices" (or similar)');
-  } else {
+  } else if (kind === "rules") {
     e(src.filter((s) => /\.gov\.ae|\bu\.ae\b|uaelegislation|mediaoffice|wam\.ae/.test(s.url)).length >= 2, "rules guides need 2+ official UAE government sources");
     e(/not legal advice/i.test(all) && /confirm/i.test(all), 'rules guides must say "not legal advice" and tell readers to confirm with the authority');
   }

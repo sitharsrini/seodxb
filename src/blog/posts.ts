@@ -36,6 +36,20 @@ import { GUIDE_WEBCOST_POSTS } from "./posts-guide-webcost";
 import { GUIDE_ADSCOST_POSTS } from "./posts-guide-adscost";
 import { GUIDE_DHA_POSTS } from "./posts-guide-dha";
 import { GUIDE_PERMIT_POSTS } from "./posts-guide-permit";
+import { GUIDE_COREUPDATE_POSTS } from "./posts-guide-coreupdate";
+import { GUIDE_AIMODEADS_POSTS } from "./posts-guide-aimodeads";
+import { GUIDE_GBPOFFERS_POSTS } from "./posts-guide-gbpoffers";
+import { GUIDE_REVIEWS_POSTS } from "./posts-guide-reviews";
+import { GUIDE_NEWCO_POSTS } from "./posts-guide-newco";
+import { GUIDE_INHOUSE_POSTS } from "./posts-guide-inhouse";
+import { GUIDE_MUSIC_POSTS } from "./posts-guide-music";
+import { GUIDE_PDPL_POSTS } from "./posts-guide-pdpl";
+import { GUIDE_RAMADAN_POSTS } from "./posts-guide-ramadan";
+import { GUIDE_CALENDAR_POSTS } from "./posts-guide-calendar";
+import { GUIDE_CHATGPTADS_POSTS } from "./posts-guide-chatgptads";
+import { GUIDE_WHATSAPP_POSTS } from "./posts-guide-whatsapp";
+import { GUIDE_SOCIALCOST_POSTS } from "./posts-guide-socialcost";
+import { GUIDE_BUDGET2027_POSTS } from "./posts-guide-budget2027";
 
 export type { Block, Post } from "./types";
 
@@ -438,6 +452,6 @@ const FIRST_POSTS: Post[] = [
   },
 ];
 
-export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS, ...INDUSTRY_POSTS, ...WELLNESS_POSTS, ...HEALTH_POSTS, ...HOSPITALITY_POSTS, ...BATCH2_A_POSTS, ...BATCH2_B_POSTS, ...BATCH2_C_POSTS, ...BATCH2_D_POSTS, ...BATCH2_E_POSTS, ...BATCH3_POSTS, ...REALESTATE_POSTS, ...PROPERTY_POSTS, ...HOLIDAY_POSTS, ...COWORK_POSTS, ...BIZSETUP_POSTS, ...ACCOUNTING_POSTS, ...TAX_POSTS, ...LAW_POSTS, ...INSURANCE_POSTS, ...TRAVEL_POSTS, ...EVENT_POSTS, ...MEP_POSTS, ...HOSPITAL_POSTS, ...SCHOOL_POSTS, ...PARTNER_POSTS, ...SPOTLIGHT_POSTS, ...EXAMPLE_DENTAL_POSTS, ...EXAMPLE_REALESTATE_POSTS, ...EXAMPLE_HOMESERVICES_POSTS, ...EXAMPLE_B2B_POSTS, ...EXAMPLE_AIVIS_POSTS, ...GUIDE_SEOCOST_POSTS, ...GUIDE_WEBCOST_POSTS, ...GUIDE_ADSCOST_POSTS, ...GUIDE_DHA_POSTS, ...GUIDE_PERMIT_POSTS];
+export const POSTS: Post[] = [...FIRST_POSTS, ...MORE_POSTS, ...INDUSTRY_POSTS, ...WELLNESS_POSTS, ...HEALTH_POSTS, ...HOSPITALITY_POSTS, ...BATCH2_A_POSTS, ...BATCH2_B_POSTS, ...BATCH2_C_POSTS, ...BATCH2_D_POSTS, ...BATCH2_E_POSTS, ...BATCH3_POSTS, ...REALESTATE_POSTS, ...PROPERTY_POSTS, ...HOLIDAY_POSTS, ...COWORK_POSTS, ...BIZSETUP_POSTS, ...ACCOUNTING_POSTS, ...TAX_POSTS, ...LAW_POSTS, ...INSURANCE_POSTS, ...TRAVEL_POSTS, ...EVENT_POSTS, ...MEP_POSTS, ...HOSPITAL_POSTS, ...SCHOOL_POSTS, ...PARTNER_POSTS, ...SPOTLIGHT_POSTS, ...EXAMPLE_DENTAL_POSTS, ...EXAMPLE_REALESTATE_POSTS, ...EXAMPLE_HOMESERVICES_POSTS, ...EXAMPLE_B2B_POSTS, ...EXAMPLE_AIVIS_POSTS, ...GUIDE_SEOCOST_POSTS, ...GUIDE_WEBCOST_POSTS, ...GUIDE_ADSCOST_POSTS, ...GUIDE_DHA_POSTS, ...GUIDE_PERMIT_POSTS, ...GUIDE_COREUPDATE_POSTS, ...GUIDE_AIMODEADS_POSTS, ...GUIDE_GBPOFFERS_POSTS, ...GUIDE_REVIEWS_POSTS, ...GUIDE_NEWCO_POSTS, ...GUIDE_INHOUSE_POSTS, ...GUIDE_MUSIC_POSTS, ...GUIDE_PDPL_POSTS, ...GUIDE_RAMADAN_POSTS, ...GUIDE_CALENDAR_POSTS, ...GUIDE_CHATGPTADS_POSTS, ...GUIDE_WHATSAPP_POSTS, ...GUIDE_SOCIALCOST_POSTS, ...GUIDE_BUDGET2027_POSTS];
 
 export { postText, wordCount, readingMinutes, formatDate, postPath } from "./post-utils";

@@ -3,6 +3,20 @@ import { GUIDE_WEBCOST_SOURCES } from "./blog/posts-guide-webcost";
 import { GUIDE_ADSCOST_SOURCES } from "./blog/posts-guide-adscost";
 import { GUIDE_DHA_SOURCES } from "./blog/posts-guide-dha";
 import { GUIDE_PERMIT_SOURCES } from "./blog/posts-guide-permit";
+import { GUIDE_COREUPDATE_SOURCES } from "./blog/posts-guide-coreupdate";
+import { GUIDE_AIMODEADS_SOURCES } from "./blog/posts-guide-aimodeads";
+import { GUIDE_GBPOFFERS_SOURCES } from "./blog/posts-guide-gbpoffers";
+import { GUIDE_REVIEWS_SOURCES } from "./blog/posts-guide-reviews";
+import { GUIDE_NEWCO_SOURCES } from "./blog/posts-guide-newco";
+import { GUIDE_INHOUSE_SOURCES } from "./blog/posts-guide-inhouse";
+import { GUIDE_MUSIC_SOURCES } from "./blog/posts-guide-music";
+import { GUIDE_PDPL_SOURCES } from "./blog/posts-guide-pdpl";
+import { GUIDE_RAMADAN_SOURCES } from "./blog/posts-guide-ramadan";
+import { GUIDE_CALENDAR_SOURCES } from "./blog/posts-guide-calendar";
+import { GUIDE_CHATGPTADS_SOURCES } from "./blog/posts-guide-chatgptads";
+import { GUIDE_WHATSAPP_SOURCES } from "./blog/posts-guide-whatsapp";
+import { GUIDE_SOCIALCOST_SOURCES } from "./blog/posts-guide-socialcost";
+import { GUIDE_BUDGET2027_SOURCES } from "./blog/posts-guide-budget2027";
 
 // Official and primary sources cited on industry pages and guides.
 // Guides inherit their industry's sources unless listed in POST_SOURCES.
@@ -125,7 +139,11 @@ export const POST_SOURCES: Record<string, Source[]> = {
   "audit-firm-marketing-dubai": [S.moec, S.fta, S.helpful],
   "bookkeeping-services-marketing-dubai": [S.fta, S.helpful],
   "vat-consultant-marketing-dubai": [S.fta, S.gbpRank, S.helpful],
-  "e-invoicing-services-marketing-uae": [S.mof, S.fta, S.ai],
+  "e-invoicing-services-marketing-uae": [
+    { name: "Ministry of Finance announces targeted amendments to eInvoicing system decisions (UAE Ministry of Finance)", url: "https://mof.gov.ae/en/news/ministry-of-finance-announces-targeted-amendments-to-einvoicing-system-decisions/" },
+    { name: "UAE: Phased implementation of e-invoicing beginning January 1, 2027 (KPMG)", url: "https://kpmg.com/us/en/taxnewsflash/news/2026/07/tnf-uae-phased-implementation-of-e-invoicing-beginning-january-1-2027.html" },
+    S.mof, S.fta, S.ai,
+  ],
   "tax-consultant-marketing-uae": [S.fta, S.mof, S.helpful],
   "law-firm-practice-area-pages-seo": [S.moj, S.lad, S.sd, S.ai],
   "ethical-marketing-for-therapists-uae": [S.dha, S.doh, S.helpful],
@@ -148,6 +166,20 @@ export const POST_SOURCES: Record<string, Source[]> = {
   "google-ads-cost-dubai": GUIDE_ADSCOST_SOURCES,
   "dha-mohap-healthcare-advertising-rules-clinics": GUIDE_DHA_SOURCES,
   "uae-advertiser-permit-influencer-marketing-businesses": GUIDE_PERMIT_SOURCES,
+  "google-november-2026-core-update-uae-businesses": GUIDE_COREUPDATE_SOURCES,
+  "google-ai-mode-ads-uae-advertisers": GUIDE_AIMODEADS_SOURCES,
+  "google-business-profile-offers-ai-answers": GUIDE_GBPOFFERS_SOURCES,
+  "get-more-google-reviews-dubai": GUIDE_REVIEWS_SOURCES,
+  "marketing-new-company-dubai-first-90-days": GUIDE_NEWCO_SOURCES,
+  "in-house-marketer-vs-agency-vs-freelancer-dubai": GUIDE_INHOUSE_SOURCES,
+  "uae-music-licensing-business-social-media-video": GUIDE_MUSIC_SOURCES,
+  "uae-pdpl-marketing-consent-guide": GUIDE_PDPL_SOURCES,
+  "ramadan-2027-marketing-plan-uae": GUIDE_RAMADAN_SOURCES,
+  "uae-marketing-calendar-2027": GUIDE_CALENDAR_SOURCES,
+  "chatgpt-ads-uae-guide": GUIDE_CHATGPTADS_SOURCES,
+  "whatsapp-marketing-rules-uae": GUIDE_WHATSAPP_SOURCES,
+  "social-media-management-cost-dubai": GUIDE_SOCIALCOST_SOURCES,
+  "marketing-budget-2027-uae-plan": GUIDE_BUDGET2027_SOURCES,
 };
 
 // Date the industry pages were last reviewed for accuracy.
