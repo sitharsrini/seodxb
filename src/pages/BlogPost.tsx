@@ -30,6 +30,9 @@ const PLANNING_GUIDES = [
   "seo-vs-aeo-vs-geo-explained",
   "website-traffic-but-no-enquiries-conversion-checklist",
   "arabic-english-bilingual-website-seo-uae",
+  "marketing-budget-2027-uae-plan",
+  "in-house-marketer-vs-agency-vs-freelancer-dubai",
+  "uae-marketing-calendar-2027",
 ];
 const NO_PLANNING = new Set(["Partners", "Agency Spotlights"]);
 function planningGuides(post: Post, skip: Set<string>): Post[] {
