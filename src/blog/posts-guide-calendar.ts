@@ -113,7 +113,7 @@ export const GUIDE_CALENDAR_POSTS: Post[] = [
       },
       {
         t: "p",
-        text: "Gulfood follows almost at once. The organiser's website gives 15 to 19 March 2027, which is later in the year than usual. Food and hospitality suppliers will need to prepare for the show during Ramadan. Mother's Day is marked in the UAE on 21 March. Finally, 31 March is the deadline for businesses with revenue below AED 50 million to appoint an accredited service provider for e-invoicing, as reported by Gulf News.",
+        text: "Gulfood follows almost at once. The organiser's website gives 15 to 19 March 2027, which is later in the year than usual. Check the closing day with the organiser before you book, because one part of its site shows 18 March. Food and hospitality suppliers will need to prepare for the show during Ramadan. Mother's Day is marked in the UAE on 21 March. Finally, 31 March is the deadline for businesses with revenue below AED 50 million to appoint an accredited service provider for e-invoicing, as reported by Gulf News.",
       },
       { t: "h2", text: "April to June: Eid Al Adha and the start of summer", id: "april-to-june" },
       { t: "h3", text: "April" },
