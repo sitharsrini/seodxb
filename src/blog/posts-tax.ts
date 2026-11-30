@@ -99,7 +99,7 @@ export const TAX_POSTS: Post[] = [
       "How UAE tax consultants and accounting firms can market e-invoicing readiness services with clear guides, readiness checks, partner pages and timing.",
     category: "Industry Guides",
     date: D,
-    updated: D,
+    updated: "2026-11-30",
     answer:
       "Tax and accounting firms in the UAE can market e-invoicing readiness services by publishing clear, dated guides on what the phased e-invoicing rollout means for different businesses, offering a defined readiness check, explaining how they work with accredited service providers and accounting software, timing campaigns to the published phase dates and following up with existing clients first. Businesses searching about e-invoicing want to know whether it applies to them, when, and what they must change, so firms that answer those questions plainly earn the work.",
     keywords: ["marketing e-invoicing services uae", "uae e-invoicing", "e-invoicing readiness uae", "e-invoicing uae deadline", "accredited service provider uae"],
@@ -112,12 +112,30 @@ export const TAX_POSTS: Post[] = [
     body: [
       {
         t: "p",
-        text: "The UAE has announced a phased move to mandatory e-invoicing, with larger businesses expected to move first. As with VAT in 2018 and corporate tax more recently, business owners and finance teams will search for plain answers long before they look for a provider. Firms that publish clear, accurate explanations now are the ones those businesses will call.",
+        text: "The UAE is moving to mandatory e-invoicing in phases. Larger businesses go first on 1 January 2027, and smaller businesses follow on 1 July 2027. As with VAT in 2018 and corporate tax more recently, business owners and finance teams will search for plain answers long before they look for a provider. Firms that publish clear, accurate explanations now are the ones those businesses will call.",
       },
       {
         t: "callout",
         title: "Dates and rules: always check the source",
         text: "Phase dates, thresholds and technical requirements are set by the Ministry of Finance and the Federal Tax Authority and may change. Link to the official announcements, date every page and update it when guidance changes.",
+      },
+      { t: "h2", text: "The published phase dates, as of November 2026", id: "phase-dates" },
+      {
+        t: "p",
+        text: "The Ministry of Finance set the timetable in Ministerial Decision No. 244 of 2025 and later amended one deadline. These are the dates published at the time of writing, as summarised by the Ministry and by KPMG:",
+      },
+      {
+        t: "ul",
+        items: [
+          "**Pilot and voluntary adoption:** from 1 July 2026.",
+          "**Phase 1, annual revenue of AED 50 million or more:** appoint an Accredited Service Provider (ASP) by 30 October 2026, go live on 1 January 2027. The Ministry extended the ASP deadline from 31 July 2026, so older articles still show the earlier date.",
+          "**Phase 2, annual revenue below AED 50 million:** appoint an ASP by 31 March 2027, go live on 1 July 2027.",
+          "**Phase 3, government entities:** appoint an ASP by 31 March 2027, go live on 1 October 2027.",
+        ],
+      },
+      {
+        t: "p",
+        text: "For marketing, the next four months matter most. Phase 1 firms are now in the final weeks before go-live and are searching for troubleshooting help, not introductions. Phase 2 is the larger group of businesses, and its ASP deadline of 31 March 2027 is the date to plan your guides, readiness checks and campaigns around.",
       },
       { t: "h2", text: "What businesses will search for", id: "searches" },
       {
