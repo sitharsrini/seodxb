@@ -6,6 +6,8 @@ export type Block =
   | { t: "ul"; items: string[] }
   | { t: "ol"; items: string[] }
   | { t: "callout"; title: string; text: string }
+  // A comparison table. AI assistants and search engines lift tables whole, so each cell should make sense on its own.
+  | { t: "table"; caption: string; head: string[]; rows: string[][] }
   // A stock photo inside the article (Unsplash, credited), with an optional caption.
   | { t: "img"; photo: { id: string; alt: string; by: string; user: string }; caption?: string };
 

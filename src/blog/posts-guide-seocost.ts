@@ -52,13 +52,15 @@ export const GUIDE_SEOCOST_POSTS: Post[] = [
         text: "We read several current pricing guides so you do not have to. The ranges below are grouped by the kind of work. Where sources disagree, we show the spread.",
       },
       {
-        t: "ul",
-        items: [
-          "**Basic local SEO for a small business:** most guides sit between about AED 1,500 and AED 5,000 a month. One puts local work as low as AED 1,500 to 3,500.",
-          "**Broader or growth-stage SEO:** roughly AED 3,000 to AED 15,000 a month. Some guides start this tier at AED 3,000 to 10,000, and others at AED 8,000 to 15,000.",
-          "**Competitive or enterprise work:** some guides quote AED 25,000 a month or more. Treat the top of the range with care, because a high number in an agency's own guide also helps the agency.",
-          "**One-off SEO audit:** one Dubai guide lists AED 2,500 to AED 15,000 or more depending on site size, and a GoodFirms review of UAE pricing gives AED 3,000 to 8,000.",
-          "**Hourly consulting:** one guide gives AED 100 to 400 an hour and another AED 200 to 800.",
+        t: "table",
+        caption: "Published SEO price ranges in Dubai, by type of work (third-party estimates, not SEODXB prices)",
+        head: ["Type of work", "Published range", "How far the guides agree"],
+        rows: [
+          ["Basic local SEO for a small business", "About AED 1,500 to 5,000 a month", "Most guides sit in this band. One puts local work as low as AED 1,500 to 3,500."],
+          ["Broader or growth-stage SEO", "Roughly AED 3,000 to 15,000 a month", "Some guides start this tier at AED 3,000 to 10,000, and others at AED 8,000 to 15,000."],
+          ["Competitive or enterprise work", "AED 25,000 a month or more", "Treat the top of the range with care, because a high number in an agency's own guide also helps the agency."],
+          ["One-off SEO audit", "AED 2,500 to 15,000 or more", "One Dubai guide gives this range by site size. A GoodFirms review of UAE pricing gives AED 3,000 to 8,000."],
+          ["Hourly consulting", "AED 100 to 800 an hour", "One guide gives AED 100 to 400 an hour and another AED 200 to 800."],
         ],
       },
       {

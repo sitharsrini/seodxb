@@ -51,13 +51,15 @@ export const GUIDE_WEBCOST_POSTS: Post[] = [
         text: "The guides we reviewed do not agree exactly, which is itself useful to know. Treat each range as a rough band, not a price list.",
       },
       {
-        t: "ul",
-        items: [
-          "**Single landing page:** roughly AED 2,000 to 8,000, depending on design and copywriting.",
-          "**Basic business or brochure site (up to about ten pages):** roughly AED 3,500 to 18,000. One Dubai agency's table puts a basic site at AED 5,000 to 15,000.",
-          "**Fuller business website with custom design:** about AED 15,000 to 30,000 in the same table, and other guides give AED 8,000 to 25,000 for a standard five to ten page site.",
-          "**Online store on Shopify or WooCommerce:** guides commonly start at around AED 15,000 and run to AED 40,000 or 60,000. Large stores with custom features are quoted above AED 80,000.",
-          "**Custom platforms and enterprise builds:** published figures run from about AED 50,000 to AED 275,000 or more. These are web applications, not typical company websites.",
+        t: "table",
+        caption: "Published website price ranges in Dubai, by type of site (third-party estimates, not SEODXB prices)",
+        head: ["Type of website", "Published range", "Notes"],
+        rows: [
+          ["Single landing page", "Roughly AED 2,000 to 8,000", "Depends on design and copywriting."],
+          ["Basic business or brochure site, up to about ten pages", "Roughly AED 3,500 to 18,000", "One Dubai agency's table puts a basic site at AED 5,000 to 15,000."],
+          ["Fuller business website with custom design", "About AED 15,000 to 30,000", "From the same table. Other guides give AED 8,000 to 25,000 for a standard five to ten page site."],
+          ["Online store on Shopify or WooCommerce", "From around AED 15,000 to AED 40,000 or 60,000", "Large stores with custom features are quoted above AED 80,000."],
+          ["Custom platforms and enterprise builds", "About AED 50,000 to 275,000 or more", "These are web applications, not typical company websites."],
         ],
       },
       {

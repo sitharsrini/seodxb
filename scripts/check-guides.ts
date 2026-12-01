@@ -42,7 +42,7 @@ for (const [slug, kind] of Object.entries(GUIDES)) {
   const errs: string[] = [];
   const e = (c: boolean, m: string) => { if (!c) errs.push(m); };
   const wc = wordCount(p);
-  const [lo, hi] = kind === "news" ? [900, 1500] : [1500, 2500];
+  const [lo, hi] = kind === "news" ? [900, 1500] : [1500, 2600]; // the upper limit leaves room for a comparison table
   e(wc >= lo && wc <= hi, `word count ${wc} (need ${lo}-${hi})`);
   e(!!p.seoTitle && p.seoTitle.length <= 58 && p.seoTitle !== p.title, "seoTitle required, max 58 chars, different from title");
   e(p.title.length <= 95, "title max 95 chars");

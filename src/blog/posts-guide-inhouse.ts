@@ -45,11 +45,13 @@ export const GUIDE_INHOUSE_POSTS: Post[] = [
       },
       { t: "h2", text: "The three options in plain terms", id: "three-options" },
       {
-        t: "ul",
-        items: [
-          "**In-house marketer.** An employee on your payroll and visa who works only for you. You direct the work every day and you carry all the employment costs.",
-          "**Agency or consultancy.** A company you pay a monthly fee or a project fee. You get part of the time of several specialists, and the firm manages them.",
-          "**Freelancer.** An independent individual you pay by the task, the hour or the month. You get one person's skill and you manage that person yourself.",
+        t: "table",
+        caption: "In-house marketer, agency and freelancer compared",
+        head: ["Option", "What it is", "How you pay", "Who manages the work", "Who carries the risk"],
+        rows: [
+          ["In-house marketer", "An employee on your payroll and visa who works only for you.", "Salary plus all the employment costs.", "You direct the work every day.", "You."],
+          ["Agency or consultancy", "A company that gives you part of the time of several specialists.", "A monthly fee or a project fee.", "The firm manages its specialists.", "The firm. You pay more per hour so that it does."],
+          ["Freelancer", "An independent individual with one person's skill.", "By the task, the hour or the month.", "You manage that person yourself.", "Mostly you, which is why the price is lower."],
         ],
       },
       {

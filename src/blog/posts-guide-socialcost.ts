@@ -59,13 +59,15 @@ export const GUIDE_SOCIALCOST_POSTS: Post[] = [
         text: "We read five current pricing guides and grouped their figures by the kind of work. Where the sources disagree, we show the spread instead of picking one number.",
       },
       {
-        t: "ul",
-        items: [
-          "**Basic posting and upkeep:** Red Berries lists an entry tier of AED 2,500 to 5,000 a month for 8 to 12 static posts, template design, scheduled posting and a short monthly summary. Apptunix gives AED 2,000 to 8,000 a month for social media marketing as a whole.",
-          "**Standalone agency management:** Branex says social media marketing falls between AED 4,000 and AED 10,000 a month. Abtach lists AED 3,000 to 12,000 or more. Digital Gravity gives the widest range, AED 2,500 to 15,000 or more.",
-          "**Growth programmes with video and ads:** Red Berries puts this tier at AED 6,000 to 15,000 a month. It covers a multi-channel strategy, short-form video shoots, ad account management, community engagement and copy in two languages.",
-          "**Enterprise and full production:** Red Berries quotes AED 16,000 to 45,000 or more a month for dedicated production crews, influencer management, landing pages and advanced tracking. Treat the top of the range with care, because a high number in an agency's own guide also helps the agency.",
-          "**Freelancers:** Digital Gravity estimates AED 1,000 to 5,000 a month for freelance digital marketing support in general. Apptunix quotes hourly rates from AED 150 to more than AED 500.",
+        t: "table",
+        caption: "Published social media management prices in Dubai, by level of work (third-party estimates, not SEODXB prices)",
+        head: ["Level of work", "Published monthly range", "Source and what it covers"],
+        rows: [
+          ["Basic posting and upkeep", "AED 2,500 to 5,000", "Red Berries: 8 to 12 static posts, template design, scheduled posting and a short monthly summary. Apptunix gives AED 2,000 to 8,000 for social media marketing as a whole."],
+          ["Standalone agency management", "AED 2,500 to 15,000 or more", "Branex says AED 4,000 to 10,000. Abtach lists AED 3,000 to 12,000 or more. Digital Gravity gives the widest range, AED 2,500 to 15,000 or more."],
+          ["Growth programmes with video and ads", "AED 6,000 to 15,000", "Red Berries: a multi-channel strategy, short-form video shoots, ad account management, community engagement and copy in two languages."],
+          ["Enterprise and full production", "AED 16,000 to 45,000 or more", "Red Berries: dedicated production crews, influencer management, landing pages and advanced tracking. Treat the top of the range with care, because a high number in an agency's own guide also helps the agency."],
+          ["Freelancers", "AED 1,000 to 5,000", "Digital Gravity's estimate for freelance digital marketing support in general. Apptunix quotes hourly rates from AED 150 to more than AED 500."],
         ],
       },
       {

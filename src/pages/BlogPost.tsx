@@ -108,6 +108,34 @@ function renderBlock(b: Block, i: number) {
           sizes="(min-width: 768px) 768px, 100vw"
         />
       );
+    case "table":
+      return (
+        <div key={i} className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
+          <table className="w-full min-w-[520px] border-collapse text-left text-[15px]">
+            <caption className="caption-top border-b border-line px-4 py-3 text-left text-sm font-semibold text-ink">{b.caption}</caption>
+            <thead>
+              <tr className="bg-sand">
+                {b.head.map((h) => (
+                  <th key={h} scope="col" className="px-4 py-2.5 text-sm font-semibold text-ink">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.rows.map((r) => (
+                <tr key={r[0]} className="border-t border-line align-top">
+                  {r.map((c, n) =>
+                    n === 0 ? (
+                      <th key={n} scope="row" className="min-w-[9.5rem] px-4 py-3 font-semibold text-ink [overflow-wrap:normal]"><Inline text={c} /></th>
+                    ) : (
+                      <td key={n} className="px-4 py-3 text-ink-soft"><Inline text={c} /></td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case "callout":
       return (
         <aside key={i} className="mt-8 rounded-2xl border border-mint-strong/40 bg-mint/30 p-6">
