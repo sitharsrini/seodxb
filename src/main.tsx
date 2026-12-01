@@ -2,10 +2,11 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import { normalizePath } from "./site";
 import "./index.css";
-import { captureFirstTouch } from "./attribution";
+import { captureFirstTouch, trackContactClicks } from "./attribution";
 import { loadRouteData } from "./route-data";
 
 captureFirstTouch();
+trackContactClicks();
 
 async function start() {
   const path = normalizePath(window.location.pathname);

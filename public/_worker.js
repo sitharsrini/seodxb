@@ -150,37 +150,112 @@ async function handleContact(request, env, ctx) {
   return json({ success: true });
 }
 
-// Admin password: set ADMIN_KEY in Cloudflare environment variables to override.
-// The Supabase function get_seodxb_leads also checks the key it receives.
-const ADMIN_KEY_FALLBACK = "1234";
-
-const isAdmin = (request, env) => {
-  const key = request.headers.get("x-admin-key") || "";
-  return Boolean(key) && key === (env.ADMIN_KEY || ADMIN_KEY_FALLBACK);
-};
-
-async function handleSeoReport(request, env) {
-  if (!isAdmin(request, env)) return json({ error: "Unauthorized" }, 401);
-  const res = await env.ASSETS.fetch(new Request(new URL("/_private/seo-report.json", request.url)));
-  if (!res.ok) return json({ error: "Report not found." }, 404);
-  return new Response(res.body, {
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
-  });
-}
-
-async function handleLeads(request, env) {
-  const key = request.headers.get("x-admin-key") || "";
-  if (!isAdmin(request, env)) return json({ error: "Unauthorized" }, 401);
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_seodxb_leads`, {
+// Admin password: held in Supabase Vault and checked inside the database functions.
+// It is never stored in this file or in the repository.
+async function rpc(fn, args) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
     method: "POST",
     headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ p_key: key }),
+    body: JSON.stringify(args),
   });
-  if (!res.ok) return json({ error: "Could not read leads." }, 502);
-  const leads = await res.json();
-  return new Response(JSON.stringify({ leads }), {
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
-  });
+  let data = null;
+  try {
+    data = await res.json();
+  } catch {
+    /* empty body */
+  }
+  return { ok: res.ok, data };
+}
+
+const PRIVATE = { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" };
+const adminKey = (request) => clip(request.headers.get("x-admin-key"), 200);
+
+// Turns a database refusal into the right HTTP answer.
+function rpcError(r) {
+  const msg = (r.data && r.data.message) || "";
+  if (/unauthorized/i.test(msg)) return json({ error: "Unauthorized" }, 401);
+  if (/must be|not found|bad status|invalid input/i.test(msg)) return json({ error: msg }, 400);
+  return json({ error: "The database did not answer. Try again in a moment." }, 502);
+}
+
+async function handleSeoReport(request, env) {
+  const key = adminKey(request);
+  const ok = key ? await rpc("seodxb_admin_ok", { p_key: key }) : null;
+  if (!ok || ok.data !== true) return json({ error: "Unauthorized" }, 401);
+  const res = await env.ASSETS.fetch(new Request(new URL("/_private/seo-report.json", request.url)));
+  if (!res.ok) return json({ error: "Report not found." }, 404);
+  return new Response(res.body, { headers: PRIVATE });
+}
+
+async function handleLeads(request) {
+  const key = adminKey(request);
+  if (!key) return json({ error: "Unauthorized" }, 401);
+  const r = await rpc("get_seodxb_leads", { p_key: key });
+  if (!r.ok) return rpcError(r);
+  return new Response(JSON.stringify({ leads: r.data }), { headers: PRIVATE });
+}
+
+// One endpoint for the admin dashboard. Every action is checked against the admin password in the database.
+async function handleAdmin(request) {
+  const key = adminKey(request);
+  if (!key) return json({ error: "Unauthorized" }, 401);
+  let b;
+  try {
+    b = await request.json();
+  } catch {
+    return json({ error: "Invalid request." }, 400);
+  }
+  const id = Number(b.id);
+  let r;
+  if (b.action === "data") r = await rpc("seodxb_admin_data", { p_key: key });
+  else if (b.action === "update_lead" && Number.isInteger(id)) {
+    const patch = {};
+    for (const k of ["status", "follow_up", "value_aed"]) if (k in (b.patch || {})) patch[k] = clip(b.patch[k], 40);
+    r = await rpc("seodxb_update_lead", { p_key: key, p_id: id, p_patch: patch });
+  } else if (b.action === "add_note" && Number.isInteger(id)) r = await rpc("seodxb_add_note", { p_key: key, p_id: id, p_body: clip(b.body, 5000) });
+  else if (b.action === "set_key") r = await rpc("seodxb_set_admin_key", { p_key: key, p_new: (b.new_key || "").toString().slice(0, 200) });
+  else return json({ error: "Unknown action." }, 400);
+  if (!r.ok) return rpcError(r);
+  return new Response(JSON.stringify({ result: r.data }), { headers: PRIVATE });
+}
+
+// Records a click on a WhatsApp, phone, email or social link. No cookies and no IP address are stored.
+const HIT_KINDS = new Set(["whatsapp", "phone", "email", "social"]);
+async function handleHit(request, ctx) {
+  const ua = request.headers.get("User-Agent") || "";
+  const origin = request.headers.get("Origin") || "";
+  if (/bot|crawl|spider|headless|lighthouse|preview/i.test(ua) || (origin && hostOf(origin) !== hostOf(request.url))) return new Response(null, { status: 204 });
+  let b;
+  try {
+    b = JSON.parse((await request.text()).slice(0, 8000));
+  } catch {
+    return new Response(null, { status: 204 });
+  }
+  if (!b || !HIT_KINDS.has(b.kind)) return new Response(null, { status: 204 });
+  const hit = {
+    kind: b.kind,
+    target: clip(b.target, 200),
+    page_url: clip(b.page_url, 500),
+    page_title: clip(b.page_title, 200),
+    referrer: clip(b.referrer, 500),
+    landing_page: clip(b.landing_page, 500),
+    first_referrer: clip(b.first_referrer, 500),
+    utm_source: clip(b.utm_source, 200),
+    utm_medium: clip(b.utm_medium, 200),
+    utm_campaign: clip(b.utm_campaign, 200),
+    click_id: clip(b.click_id, 200),
+    country: clip(request.headers.get("CF-IPCountry") || request.cf?.country, 10),
+    device: deviceOf(ua),
+  };
+  hit.channel = channelOf(hit);
+  ctx.waitUntil(
+    fetch(`${SUPABASE_URL}/rest/v1/seodxb_clicks`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(hit),
+    }).catch(() => {}),
+  );
+  return new Response(null, { status: 204 });
 }
 
 // Pages from the pre-September-2026 site that have a close equivalent today: 301 to it instead of 410.
@@ -218,6 +293,16 @@ export default {
     if (url.pathname === "/api/leads") {
       if (request.method !== "GET") return json({ error: "Method not allowed" }, 405);
       return handleLeads(request, env);
+    }
+
+    if (url.pathname === "/api/admin") {
+      if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+      return handleAdmin(request);
+    }
+
+    if (url.pathname === "/api/hit") {
+      if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+      return handleHit(request, ctx);
     }
 
     if (url.pathname === "/api/contact") {

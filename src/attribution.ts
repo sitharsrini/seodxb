@@ -69,3 +69,33 @@ export function leadAttribution() {
     ...(first ?? { landing_page: location.href.slice(0, 500), first_referrer: externalReferrer().slice(0, 500) }),
   };
 }
+
+// Records clicks on WhatsApp, phone, email and social links so the dashboard can show
+// which pages start conversations. Sends no cookie and nothing that identifies the visitor.
+export function trackContactClicks() {
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (location.pathname.startsWith("/admin")) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]");
+      const href = a?.getAttribute("href") || "";
+      const kind = /^tel:/i.test(href)
+        ? "phone"
+        : /^mailto:/i.test(href)
+          ? "email"
+          : /(wa\.me|whatsapp\.com)/i.test(href)
+            ? "whatsapp"
+            : /(linkedin|instagram|facebook|tiktok|youtube)\.com/i.test(href)
+              ? "social"
+              : "";
+      if (!kind) return;
+      const body = JSON.stringify({ kind, target: href.split("?")[0].slice(0, 200), ...leadAttribution() });
+      try {
+        if (!navigator.sendBeacon?.("/api/hit", body)) void fetch("/api/hit", { method: "POST", body, keepalive: true });
+      } catch {
+        /* tracking must never block the click */
+      }
+    },
+    { capture: true },
+  );
+}

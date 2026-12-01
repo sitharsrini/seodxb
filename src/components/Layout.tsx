@@ -182,12 +182,14 @@ function WhatsAppButton() {
 
 export function Layout({ path, children }: { path: string; children: ReactNode }) {
   useMotionEffects();
+  // The admin dashboard has its own top bar and sidebar, so the public header and footer stay out of it.
+  if (path === "/admin") return <>{children}</>;
   return (
     <div className="page-dots flex min-h-screen flex-col text-ink">
       <Header path={path} />
       <main className="flex-1">{children}</main>
       <Footer />
-      {path !== "/admin" && <WhatsAppButton />}
+      <WhatsAppButton />
     </div>
   );
 }
