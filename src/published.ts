@@ -75,5 +75,8 @@ export const PUBLISHED: Record<string, string> = {
   "/services/website-design-and-development": "2026-11-11",
   "/free-marketing-audit": "2026-11-26",
   "/marketing-budget-calculator": "2026-11-26",
+  "/ai-search-readiness-checker": "2026-12-01",
+  "/whatsapp-link-generator": "2026-12-01",
+  "/google-ads-cost-calculator": "2026-12-01",
   "/marketing-agency-abu-dhabi": "2026-11-26",
 };

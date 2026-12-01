@@ -202,6 +202,9 @@ export const KEYWORD_TARGETS: Record<string, { main: string | null; secondary: s
       "website audit dubai"
     ]
   },
+  "/ai-search-readiness-checker": { "main": "ai search readiness checker", "secondary": ["ai seo checker", "llms.txt checker", "robots.txt ai crawler check"] },
+  "/whatsapp-link-generator": { "main": "whatsapp link generator", "secondary": ["whatsapp qr code generator", "wa.me link generator", "click to chat link"] },
+  "/google-ads-cost-calculator": { "main": "google ads cost calculator", "secondary": ["cost per lead calculator", "google ads roi calculator", "roas calculator"] },
   "/marketing-budget-calculator": {
     "main": "marketing budget calculator",
     "secondary": [

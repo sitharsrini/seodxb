@@ -14,6 +14,9 @@ import { POSTS, postPath } from "./blog/posts";
 import ServiceDetail from "./pages/ServiceDetail";
 import FreeAudit from "./pages/FreeAudit";
 import BudgetCalculator from "./pages/BudgetCalculator";
+import AiChecker from "./pages/tools/AiChecker";
+import WhatsAppLink from "./pages/tools/WhatsAppLink";
+import AdsCalculator from "./pages/tools/AdsCalculator";
 import AbuDhabi from "./pages/AbuDhabi";
 import { SERVICE_PAGES, servicePath } from "./service-pages";
 
@@ -28,6 +31,9 @@ const PAGES: Record<string, () => React.JSX.Element> = {
   "/industries": Industries,
   "/free-marketing-audit": FreeAudit,
   "/marketing-budget-calculator": BudgetCalculator,
+  "/ai-search-readiness-checker": AiChecker,
+  "/whatsapp-link-generator": WhatsAppLink,
+  "/google-ads-cost-calculator": AdsCalculator,
   "/marketing-agency-abu-dhabi": AbuDhabi,
 };
 

@@ -128,7 +128,7 @@ function Footer() {
           <div>
             <p className="text-sm font-semibold text-white">Pages</p>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {[...NAV, { href: "/contact", label: "Contact" }, { href: "/free-marketing-audit", label: "Free marketing audit" }, { href: "/marketing-budget-calculator", label: "Budget calculator" }].map((n) => (
+              {[...NAV, { href: "/contact", label: "Contact" }, { href: "/free-marketing-audit", label: "Free marketing audit" }, { href: "/marketing-budget-calculator", label: "Budget calculator" }, { href: "/ai-search-readiness-checker", label: "AI readiness checker" }, { href: "/whatsapp-link-generator", label: "WhatsApp link generator" }, { href: "/google-ads-cost-calculator", label: "Google Ads calculator" }].map((n) => (
                 <li key={n.href}>
                   <a href={n.href} className="transition hover:pl-1 hover:text-white">{n.label}</a>
                 </li>

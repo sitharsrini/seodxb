@@ -63,6 +63,24 @@ export const CORE_FAQS: Record<string, FaqItem[]> = {
       a: "Yes. We review businesses across the UAE, including Abu Dhabi, Sharjah and the northern emirates, and international companies entering the UAE market.",
     },
   ],
+  "/ai-search-readiness-checker": [
+    { q: "What does the AI Search Readiness Checker test?", a: "It fetches one page plus the site's robots.txt and llms.txt. It checks whether AI crawlers such as GPTBot, ClaudeBot and PerplexityBot are allowed, whether the main text is in the HTML without JavaScript, whether structured data, an author and a date are present, and whether headings are written as questions. Each check carries points that add up to a score out of 100." },
+    { q: "Does a high score mean ChatGPT will recommend my business?", a: "No. A high score means the page can be reached, read and understood, which is the part you control on your own website. Whether an assistant cites you also depends on how often trusted websites, directories and reviews mention your business." },
+    { q: "Which AI crawlers should I allow in robots.txt?", a: "If you want to appear in AI answers, allow the crawlers the main assistants use: GPTBot and OAI-SearchBot for ChatGPT, ClaudeBot for Claude, PerplexityBot for Perplexity and Google-Extended for Google's AI products. Blocking one of them removes your pages from that assistant's reach." },
+    { q: "Is the checker free, and do you keep the addresses people test?", a: "It is free and needs no sign-up. The page you enter is fetched once, the result is cached for ten minutes to avoid repeat requests, and it is not saved in our database." },
+  ],
+  "/whatsapp-link-generator": [
+    { q: "How do I create a WhatsApp link with a pre-filled message?", a: "Use the format https://wa.me/ followed by the full number with country code and no plus sign, spaces or leading zero, then add ?text= and your message with spaces and symbols URL-encoded. For a UAE number it starts https://wa.me/971. The generator on this page builds the link and encodes the message for you." },
+    { q: "Does the WhatsApp QR code expire?", a: "No. The QR code simply contains the link, so it works for as long as the phone number stays on WhatsApp. If you change the number, you need a new code." },
+    { q: "How can I tell which link or QR code a WhatsApp chat came from?", a: "WhatsApp does not report the source of a chat. A simple method is to make a separate link for each place you use it and put a short label in the pre-filled message, such as (Ref: Menu QR). The first message you receive then shows where the customer found you." },
+    { q: "Is my phone number stored when I use this generator?", a: "No. The link and the QR code are created in your browser. The number and message are not sent to SEODXB and are not saved." },
+  ],
+  "/google-ads-cost-calculator": [
+    { q: "How do I calculate cost per lead for Google Ads?", a: "Divide your total monthly cost, which is ad spend plus any management fee, by the number of enquiries the ads produced. To estimate it in advance, divide the budget by the average cost per click to get clicks, then multiply clicks by the share of visitors who enquire." },
+    { q: "What is a good return on ad spend?", a: "It depends on your margin. Return on ad spend is revenue divided by ad spend, so a business that keeps half of its revenue as gross profit needs more than 2x just to cover the ads, before fees and overheads. Work out your own break-even figure instead of using a general target." },
+    { q: "What cost per click should I enter?", a: "Use the average from your own Google Ads account if you have one. If not, look up your keywords in Google Keyword Planner, which shows a low and high range for top-of-page bids in your target location, and enter a figure inside that range." },
+    { q: "Why is my real cost per lead higher than the calculator shows?", a: "The usual causes are clicks from searches that do not match what you sell, a landing page that converts fewer visitors than you assumed, and enquiries that are never counted because calls and WhatsApp chats are not tracked. Check the search terms report and your tracking first." },
+  ],
   "/marketing-budget-calculator": [
     {
       q: "How do I calculate a marketing budget?",

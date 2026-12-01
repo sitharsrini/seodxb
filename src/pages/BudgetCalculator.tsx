@@ -1,10 +1,11 @@
-import { useState } from "react";
 import { CtaBand, PageHero } from "../components/Layout";
 import { Faq } from "../components/Faq";
 import { CORE_FAQS } from "../core-faqs";
 import { PAGES_UPDATED } from "../site";
 import { PUBLISHED } from "../published";
 import { delay } from "../motion";
+import { CopyButton } from "./tools/ToolParts";
+import { useShareState } from "./tools/shared";
 
 const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
 
@@ -26,7 +27,7 @@ const STEPS = [
 
 export default function BudgetCalculator() {
   // Defaults match the worked example in the budget guide.
-  const [v, setV] = useState<Record<Key, string>>({ revenue: "600000", value: "30000", close: "25", cpl: "1500", months: "12" });
+  const { v, set, link } = useShareState<Key>({ revenue: "600000", value: "30000", close: "25", cpl: "1500", months: "12" });
   const n = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Number(x)])) as Record<Key, number>;
   const valid = n.revenue > 0 && n.value > 0 && n.close > 0 && n.close <= 100 && n.cpl > 0 && n.months > 0;
   const customers = valid ? Math.ceil(n.revenue / n.value) : 0;
@@ -57,7 +58,7 @@ export default function BudgetCalculator() {
                   min="0"
                   className="field mt-2"
                   value={v[f.key]}
-                  onChange={(e) => setV((old) => ({ ...old, [f.key]: e.target.value }))}
+                  onChange={(e) => set(f.key, e.target.value)}
                 />
                 <span className="mt-1.5 block text-xs font-normal text-ink-soft">{f.hint}</span>
               </label>
@@ -99,7 +100,10 @@ export default function BudgetCalculator() {
               ) : (
                 <p className="mt-5 text-lg">Enter all five numbers above zero. The close rate must be between 1 and 100.</p>
               )}
-              <a href="/contact" className="btn-accent mt-7">Talk through your numbers</a>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href="/contact" className="btn-accent">Talk through your numbers</a>
+                <CopyButton className="btn-ghost-light" label="Copy link to these numbers" text={link} />
+              </div>
             </div>
           </div>
         </div>
