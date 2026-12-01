@@ -24,7 +24,7 @@ const mod = (await import(pathToFileURL(path.join(serverDir, "entry-server.js"))
   SERVICES: Service[];
   INDUSTRIES: Industry[];
   industryPath: (i: Industry) => string;
-  SERVICE_PAGES: { slug: string; title: string }[];
+  SERVICE_PAGES: { slug: string; title: string; description: string; heroTitle: string; name?: string; parent?: string }[];
   KEYWORD_TARGETS: Record<string, { main: string | null; secondary: string[] }>;
   KEYWORD_METRICS: Record<string, { volume: number; kd: number; cpc: number }>;
   SEMRUSH_SNAPSHOT: { source: string; date: string };
@@ -144,7 +144,8 @@ const llms =
   `# SEODXB\n\n> Marketing consultancy in Dubai, United Arab Emirates. Services: marketing strategy, SEO / AEO / GEO (search and AI search visibility), performance advertising (Google, Meta, LinkedIn, TikTok), websites, content and social media. Powered by Listi. Contact: ${CONTACT.email}, ${CONTACT.phone}, ${CONTACT.city}.\n\n` +
   `Articles are written by ${AUTHOR.name}. Every article opens with a short direct answer, followed by key takeaways, the full guide and an FAQ.\n\n` +
   `## Pages\n\n${pageRoutes.map((r) => `- [${r.title.replace(/ \| .*$/, "")}](${abs(r.path)}): ${r.description}`).join("\n")}\n\n` +
-  `## Services\n\n${SERVICES.map((s) => `- [${s.name}](${SITE_URL}${SERVICE_URL[s.id] ?? "/services"}): ${s.short}`).join("\n")}\n\n` +
+  `## Services\n\n${SERVICES.map((s) => `- [${s.name}](${SITE_URL}${SERVICE_URL[s.id] ?? "/services"}): ${s.short}`).join("\n")}\n` +
+  `${SERVICE_PAGES.filter((sp) => sp.parent).map((sp) => `- [${sp.name ?? sp.heroTitle}](${SITE_URL}/services/${sp.slug}): ${sp.description}`).join("\n")}\n\n` +
   `## Industries\n\n${INDUSTRIES.map((i) => `- [${i.name}](${abs(industryPath(i))}): ${i.answer}`).join("\n")}\n\n` +
   `## Blog\n\n${sorted.map((p) => `- [${p.title}](${abs(postPath(p))}): ${p.description}`).join("\n")}\n\n` +
   `## Optional\n\n- [Full article text](${SITE_URL}/llms-full.txt)\n- [RSS feed](${SITE_URL}/feed.xml)\n- [Sitemap](${SITE_URL}/sitemap.xml)\n`;

@@ -10,6 +10,7 @@ export function postText(post: Post): string {
     else if (b.t === "p") parts.push(strip(b.text));
     else if (b.t === "callout") parts.push(`${b.title}: ${strip(b.text)}`);
     else if (b.t === "img") continue;
+    else if (b.t === "table") parts.push([b.caption, b.head.join(" | "), ...b.rows.map((r) => r.map(strip).join(" | "))].join("\n"));
     else parts.push(b.items.map((it, i) => (b.t === "ol" ? `${i + 1}. ` : "- ") + strip(it)).join("\n"));
   }
   parts.push("\n## Frequently asked questions\n");
