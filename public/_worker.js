@@ -83,7 +83,7 @@ async function emailLead(env, lead) {
       from: env.LEAD_EMAIL_FROM || "SEODXB Leads <onboarding@resend.dev>",
       to: env.LEAD_EMAIL_TO.split(",").map((s) => s.trim()),
       reply_to: lead.email,
-      subject: `New lead: ${lead.name} (${lead.channel})`.slice(0, 150),
+      subject: `New lead: ${lead.name} · ${lead.phone} · ${lead.channel}`.slice(0, 150),
       html,
       text,
     }),
@@ -122,6 +122,9 @@ async function handleContact(request, env, ctx) {
   lead.channel = channelOf(lead);
   if (!lead.name || !lead.email || !clip(b.message, 5000)) {
     return json({ error: "Please fill in your name, email and goals." }, 400);
+  }
+  if (lead.phone.replace(/\D/g, "").length < 7) {
+    return json({ error: "Please enter a phone number we can reach you on, with the country code." }, 400);
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
     return json({ error: "Please enter a valid email address." }, 400);

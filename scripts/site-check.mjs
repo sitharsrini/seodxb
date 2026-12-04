@@ -66,6 +66,7 @@ await page.goto(BASE + formPage, { waitUntil: "networkidle" });
 const scope = (await page.locator("#enquire").count()) ? "#enquire " : "";
 await page.fill(`${scope}input[name=name]`, "Site Check");
 await page.fill(`${scope}input[name=email]`, "check@example.com");
+await page.fill(`${scope}input[name=phone]`, "+971 50 000 0000");
 await page.fill(`${scope}textarea[name=message]`, "Automated site check.");
 await page.click(`${scope}button[type=submit]`);
 await page.waitForTimeout(2000);

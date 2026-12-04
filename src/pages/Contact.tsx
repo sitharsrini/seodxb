@@ -62,8 +62,8 @@ export function ContactForm({ source = "contact-page" }: { source?: string }) {
           <input name="email" type="email" required autoComplete="email" className="field mt-2" />
         </label>
         <label className="block text-sm font-medium">
-          Phone
-          <input name="phone" type="tel" autoComplete="tel" className="field mt-2" />
+          Phone or WhatsApp *
+          <input name="phone" type="tel" required autoComplete="tel" inputMode="tel" placeholder="+971 50 123 4567" pattern="[+]?[0-9 ()\-]{7,20}" title="Enter your phone number with country code, for example +971 50 123 4567" className="field mt-2" />
         </label>
         <label className="block text-sm font-medium">
           Company website
