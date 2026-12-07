@@ -73,6 +73,8 @@ export const PUBLISHED: Record<string, string> = {
   "/services/tiktok-ads-management": "2026-11-11",
   "/services/uae-market-entry-strategy": "2026-11-11",
   "/services/website-design-and-development": "2026-11-11",
+  "/services/lead-generation-dubai": "2026-12-07",
+  "/services/seo-expert-dubai": "2026-12-07",
   "/free-marketing-audit": "2026-11-26",
   "/marketing-budget-calculator": "2026-11-26",
   "/ai-search-readiness-checker": "2026-12-01",
