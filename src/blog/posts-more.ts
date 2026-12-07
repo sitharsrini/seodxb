@@ -3,13 +3,13 @@ import type { Post } from "./types";
 export const MORE_POSTS: Post[] = [
   {
     slug: "google-business-profile-setup-checklist-dubai",
-    title: "Google Business Profile for Dubai Businesses: The Complete Setup Checklist",
+    title: "Google Business Profile for Dubai Businesses: Sign-In, Claiming and the Complete Setup Checklist",
     seoTitle: "Google Business Profile Setup Checklist for Dubai",
     description:
       "How to set up and maintain a Google Business Profile that wins Map Pack visibility in Dubai: categories, verification, hours, photos, reviews and tracking.",
     category: "Local SEO",
     date: "2026-09-24",
-    updated: "2026-09-24",
+    updated: "2026-12-07",
     answer:
       "A Google Business Profile is the free listing that appears on Google Maps and in the local results for searches such as \"dentist near me\". For a Dubai business, the essentials are: choose the most specific primary category, verify the listing, use the exact business name and address, keep opening hours accurate including Ramadan and public holidays, add real photos, respond to every review, and link to your website with tracking so you can see the enquiries it brings.",
     keywords: ["Google Business Profile Dubai", "Google Maps listing UAE", "local SEO Dubai", "Map Pack", "Google reviews"],
@@ -27,6 +27,28 @@ export const MORE_POSTS: Post[] = [
       {
         t: "p",
         text: "The profile is free and takes an afternoon to set up properly. Most businesses do the setup once, badly, and never return to it. This checklist covers what to get right at the start and what to keep doing every month.",
+      },
+      { t: "h2", text: "What is a Google Business Profile, and where do you sign in?", id: "what-and-sign-in" },
+      {
+        t: "p",
+        text: "A Google Business Profile is the free listing Google shows for a business in Search and on Maps. It used to be called Google My Business. It holds your name, category, address or service area, hours, phone number, website, photos and reviews.",
+      },
+      {
+        t: "p",
+        text: "To create or manage one, sign in at business.google.com with the Google account that should own the listing. Once the profile exists, you can also manage it straight from Google Search by searching for your exact business name while signed in, or from the Google Maps app. Use a company account, not an employee's personal Gmail, so the business keeps control when staff change.",
+      },
+      {
+        t: "table",
+        caption: "Google Business Profile fields, in order of effect on local results",
+        head: ["Field", "Why it matters", "What to do"],
+        rows: [
+          ["Primary category", "It decides which searches you can appear for.", "Pick the most specific category for your main service."],
+          ["Business name", "It must match the real name. Keyword stuffing can lead to suspension.", "Use the name on your trade licence and signage."],
+          ["Address or service area", "It sets where you can appear on the map.", "Place the pin on the correct building, or set the areas you serve."],
+          ["Opening hours", "Wrong hours lose visits and trust.", "Update them for Ramadan, Eid and public holidays."],
+          ["Reviews and replies", "They affect both ranking and the choice a customer makes.", "Ask every happy customer and reply to every review."],
+          ["Photos, services and posts", "They help a customer decide once they find you.", "Add real photos and keep services and offers current."],
+        ],
       },
       { t: "h2", text: "Part 1: Getting the fundamentals right", id: "fundamentals" },
       { t: "h3", text: "Business name" },
@@ -111,6 +133,24 @@ export const MORE_POSTS: Post[] = [
           "Check that nobody has suggested edits that changed your details. Google sometimes applies user suggestions automatically.",
         ],
       },
+      { t: "h2", text: "How do you claim a listing that already exists?", id: "claim-existing" },
+      {
+        t: "p",
+        text: "Many Dubai businesses already have a listing they never created. Google builds listings from public data, and a former employee or an old agency may hold another. Search for your business name on Google Maps before you create anything, because a second listing for the same place causes duplicates.",
+      },
+      {
+        t: "ol",
+        items: [
+          "Open the listing on Google Maps and choose **Claim this business** or **Own this business?**",
+          "If nobody manages it, follow the verification steps Google offers.",
+          "If someone else manages it, use **Request access**. Google passes your request to the current owner and tells you what happens next.",
+          "Once you have access, check the name, category, pin and hours against this checklist, and remove managers who no longer work with you.",
+        ],
+      },
+      {
+        t: "p",
+        text: "When the basics are in place, two guides take it further: [how to get more Google reviews within Google's rules](/blog/get-more-google-reviews-dubai) and [how to use Google Business Profile offers](/blog/google-business-profile-offers-ai-answers). If you would like it handled for you, see our [Google Business Profile management service](/services/google-business-profile-management).",
+      },
       { t: "h2", text: "Common mistakes we see in Dubai listings", id: "mistakes" },
       {
         t: "ul",
@@ -127,6 +167,14 @@ export const MORE_POSTS: Post[] = [
       },
     ],
     faqs: [
+      {
+        q: "How do I log in to my Google Business Profile?",
+        a: "Go to business.google.com and sign in with the Google account that owns or manages the listing. You can also search for your exact business name on Google while signed in to that account, and the management panel appears above the results. In the Google Maps app, tap your profile picture and choose your business profile.",
+      },
+      {
+        q: "Is Google My Business the same as Google Business Profile?",
+        a: "Yes. Google renamed Google My Business to Google Business Profile. The listing, its reviews and its settings are the same, but you now manage it mainly from Google Search and Google Maps instead of a separate app.",
+      },
       {
         q: "Does a Google Business Profile cost anything?",
         a: "No. Creating and managing a Google Business Profile is free. You can choose to run paid Local Services or Google Ads campaigns separately, but the listing itself has no fee.",
