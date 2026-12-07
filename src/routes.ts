@@ -87,9 +87,9 @@ const PAGE_ROUTES: Route[] = [
   withPageLd({
     path: "/",
     file: "index.html",
-    title: "Marketing Agency & Consultancy in Dubai | SEODXB",
+    title: "Digital Marketing Agency in Dubai | SEODXB",
     description:
-      "Dubai marketing consultancy for strategy, SEO and AI search, performance ads, websites, content and social. Plans built around revenue, not vanity metrics.",
+      "Digital marketing agency and consultancy in Dubai for strategy, SEO and AI search, ads, websites, content and social. Plans built around revenue.",
     jsonLd: [
       {
         "@context": "https://schema.org",

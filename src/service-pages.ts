@@ -29,9 +29,9 @@ const PILLAR_PAGES: ServicePage[] = [
   {
     id: "strategy",
     slug: "marketing-strategy",
-    title: "Marketing Consultant in Dubai for Growth Strategy | SEODXB",
+    title: "Marketing Agency in Dubai: Strategy and Consulting | SEODXB",
     description:
-      "Work with a marketing consultant in Dubai: positioning, ideal customer, channel plan, budget and KPIs, all built around revenue.",
+      "A marketing agency and consultant in Dubai for strategy: positioning, ideal customer, channel plan, budget and KPIs, all built around revenue.",
     heroTitle: "Marketing strategy that tells you where to spend, and where not to",
     heroIntro:
       "Before you spend on ads, SEO or content, you need to know who you are selling to, why they should choose you and which channels can realistically pay back. That is what a marketing strategy is for.",

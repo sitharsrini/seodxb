@@ -147,10 +147,10 @@ export const KEYWORD_TARGETS: Record<string, { main: string | null; secondary: s
     ]
   },
   "/": {
-    "main": "marketing agency dubai",
+    "main": "digital marketing agency dubai",
     "secondary": [
-      "seo agency dubai",
-      "marketing consultancy dubai"
+      "digital marketing company dubai",
+      "seo agency dubai"
     ]
   },
   "/services": {
@@ -220,9 +220,9 @@ export const KEYWORD_TARGETS: Record<string, { main: string | null; secondary: s
     ]
   },
   "/services/marketing-strategy": {
-    "main": "marketing consultant dubai",
+    "main": "marketing agency dubai",
     "secondary": [
-      "marketing strategy consultant dubai",
+      "marketing consultant dubai",
       "marketing strategy agency dubai"
     ]
   },
@@ -247,9 +247,9 @@ export const KEYWORD_TARGETS: Record<string, { main: string | null; secondary: s
     ]
   },
   "/services/website-design-and-development": {
-    "main": "website design dubai",
+    "main": "web design dubai",
     "secondary": [
-      "website development company dubai",
+      "website design dubai",
       "web design company dubai"
     ]
   },

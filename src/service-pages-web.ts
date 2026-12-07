@@ -6,9 +6,9 @@ export const WEB_EXTRA: ServicePage[] = [
     slug: "website-design-and-development",
     name: "Website design and development",
     parent: "web-content-social",
-    title: "Website Design and Development in Dubai | SEODXB",
+    title: "Web Design and Website Development in Dubai | SEODXB",
     description:
-      "Fast, mobile-first website design and development for Dubai and UAE businesses, in English and Arabic, with tracking, WhatsApp options and full ownership.",
+      "Web design company in Dubai: fast, mobile-first website design and development in English and Arabic, with tracking, WhatsApp options and full ownership.",
     heroTitle: "A website built to be found, trusted and used on a phone",
     heroIntro:
       "Most UAE buyers meet your business on a phone, often through a Google result or a WhatsApp link. We design and build websites that load quickly, explain your offer clearly and make it easy to call, message or send an enquiry, with the structure search engines and AI tools need to understand you.",
