@@ -11,11 +11,11 @@ export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const AUTHOR_ID = `${SITE_URL}/about#author`;
 
-// sameAs: add the author's Listonics profile and LinkedIn URLs so search engines can link the same person across sites.
+// sameAs: the author's public profiles, so search engines and AI assistants can link the same person across sites.
 export const AUTHOR: { name: string; url: string; sameAs: string[] } = {
   name: "Srinivasan Ramachandran",
   url: `${SITE_URL}/about#author`,
-  sameAs: [],
+  sameAs: ["https://www.linkedin.com/in/srinivasanram163/"],
 };
 
 export const CONTACT = {

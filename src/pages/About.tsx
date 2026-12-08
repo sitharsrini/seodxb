@@ -70,7 +70,12 @@ export default function About() {
               Every guide starts with a short answer, shows the publish and update date, and ends with answers to
               common questions.
             </p>
-            <a href="/blog" className="mt-4 inline-block text-sm font-semibold text-brand underline underline-offset-4">Read the guides</a>
+            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+              <a href="/blog" className="text-brand underline underline-offset-4">Read the guides</a>
+              {AUTHOR.sameAs[0] && (
+                <a href={AUTHOR.sameAs[0]} target="_blank" rel="noopener me" className="text-brand underline underline-offset-4">{AUTHOR.name} on LinkedIn</a>
+              )}
+            </p>
           </div>
         </div>
       </section>
