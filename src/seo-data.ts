@@ -214,10 +214,11 @@ export const KEYWORD_TARGETS: Record<string, { main: string | null; secondary: s
       "how to calculate marketing budget"
     ]
   },
+  "/services/seo-company-abu-dhabi": { "main": "seo company abu dhabi", "secondary": ["seo agency abu dhabi", "seo abu dhabi"] },
   "/marketing-agency-abu-dhabi": {
     "main": "marketing agency abu dhabi",
     "secondary": [
-      "seo agency abu dhabi",
+      "digital marketing agency abu dhabi",
       "digital marketing abu dhabi"
     ]
   },

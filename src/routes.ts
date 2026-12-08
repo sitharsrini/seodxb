@@ -252,7 +252,7 @@ const PAGE_ROUTES: Route[] = [
   withPageLd({
     path: "/marketing-agency-abu-dhabi",
     file: "marketing-agency-abu-dhabi.html",
-    title: "Marketing Agency for Abu Dhabi Businesses | SEODXB",
+    title: "Digital Marketing Agency for Abu Dhabi Businesses | SEODXB",
     description:
       "Marketing strategy, SEO, ads, websites and content for Abu Dhabi and Al Ain businesses, planned around local search areas, regulators and buyers.",
     jsonLd: [

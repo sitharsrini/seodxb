@@ -177,4 +177,5 @@ Object.assign(POST_PHOTOS, {
   "whatsapp-marketing-rules-uae": POST_PHOTOS["track-whatsapp-call-form-leads-uae"],
   "social-media-management-cost-dubai": POST_PHOTOS["food-on-focus-media-fb-creative-agency-dubai"],
   "marketing-budget-2027-uae-plan": POST_PHOTOS["audit-firm-marketing-dubai"],
+  "best-seo-agency-dubai-how-to-choose": POST_PHOTOS["questions-to-ask-before-hiring-a-marketing-agency-dubai"],
 });

@@ -74,7 +74,8 @@ export default function AbuDhabi() {
             ))}
           </div>
           <p className="mt-8 leading-relaxed text-ink-soft" data-reveal>
-            Local visibility usually starts with{" "}
+            For search, see{" "}
+            <a href="/services/seo-company-abu-dhabi" className="font-medium text-brand underline underline-offset-4">SEO for Abu Dhabi businesses</a>. Local visibility usually starts with{" "}
             <a href="/services/local-seo-services" className="font-medium text-brand underline underline-offset-4">local SEO</a> and{" "}
             <a href="/services/google-business-profile-management" className="font-medium text-brand underline underline-offset-4">Google Business Profile management</a>, and Arabic search with{" "}
             <a href="/services/arabic-seo-services" className="font-medium text-brand underline underline-offset-4">Arabic SEO</a>. You can also browse{" "}

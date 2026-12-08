@@ -5,6 +5,7 @@ import { ADS_EXTRA } from "./service-pages-ads";
 import { WEB_EXTRA } from "./service-pages-web";
 import { LEADGEN_EXTRA } from "./service-pages-leadgen";
 import { EXPERT_EXTRA } from "./service-pages-expert";
+import { ABUDHABI_EXTRA } from "./service-pages-abudhabi";
 
 export interface ServicePage {
   /** Short display name for cards, the footer and breadcrumbs. The four pillar pages take theirs from SERVICES. */
@@ -215,7 +216,7 @@ const PILLAR_PAGES: ServicePage[] = [
   },
 ];
 
-export const SERVICE_PAGES: ServicePage[] = [...PILLAR_PAGES, ...STRATEGY_EXTRA, ...SEARCH_EXTRA, ...ADS_EXTRA, ...WEB_EXTRA, ...LEADGEN_EXTRA, ...EXPERT_EXTRA];
+export const SERVICE_PAGES: ServicePage[] = [...PILLAR_PAGES, ...STRATEGY_EXTRA, ...SEARCH_EXTRA, ...ADS_EXTRA, ...WEB_EXTRA, ...LEADGEN_EXTRA, ...EXPERT_EXTRA, ...ABUDHABI_EXTRA];
 
 export const servicePath = (s: { slug: string }) => `/services/${s.slug}`;
 

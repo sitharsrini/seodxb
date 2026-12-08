@@ -17,6 +17,7 @@ import { GUIDE_CHATGPTADS_SOURCES } from "./blog/posts-guide-chatgptads";
 import { GUIDE_WHATSAPP_SOURCES } from "./blog/posts-guide-whatsapp";
 import { GUIDE_SOCIALCOST_SOURCES } from "./blog/posts-guide-socialcost";
 import { GUIDE_BUDGET2027_SOURCES } from "./blog/posts-guide-budget2027";
+import { GUIDE_BESTSEO_SOURCES } from "./blog/posts-guide-bestseo";
 
 // Official and primary sources cited on industry pages and guides.
 // Guides inherit their industry's sources unless listed in POST_SOURCES.
@@ -180,6 +181,7 @@ export const POST_SOURCES: Record<string, Source[]> = {
   "whatsapp-marketing-rules-uae": GUIDE_WHATSAPP_SOURCES,
   "social-media-management-cost-dubai": GUIDE_SOCIALCOST_SOURCES,
   "marketing-budget-2027-uae-plan": GUIDE_BUDGET2027_SOURCES,
+  "best-seo-agency-dubai-how-to-choose": GUIDE_BESTSEO_SOURCES,
 };
 
 // Date the industry pages were last reviewed for accuracy.

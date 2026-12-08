@@ -20,8 +20,10 @@ const NEW: Record<string, Kind> = {
   "social-media-management-cost-dubai": "cost",
   "marketing-budget-2027-uae-plan": "guide",
 };
+const DEC8: Record<string, Kind> = { "best-seo-agency-dubai-how-to-choose": "guide" };
 const GUIDES: Record<string, Kind> = {
   ...NEW,
+  ...DEC8,
   "seo-cost-dubai": "cost",
   "website-cost-dubai": "cost",
   "google-ads-cost-dubai": "cost",
@@ -47,7 +49,7 @@ for (const [slug, kind] of Object.entries(GUIDES)) {
   e(!!p.seoTitle && p.seoTitle.length <= 58 && p.seoTitle !== p.title, "seoTitle required, max 58 chars, different from title");
   e(p.title.length <= 95, "title max 95 chars");
   e(p.description.length >= 120 && p.description.length <= 158, `description ${p.description.length} chars (120-158)`);
-  const day = slug in NEW ? "2026-11-30" : "2026-11-26";
+  const day = slug in DEC8 ? "2026-12-08" : slug in NEW ? "2026-11-30" : "2026-11-26";
   e(p.date === day && p.updated === day, `date and updated must be ${day}`);
   e(p.answer.split(/\s+/).length >= 45 && p.answer.split(/\s+/).length <= 95, "answer 45-95 words");
   const h2 = p.body.filter((b) => b.t === "h2") as { text: string; id: string }[];
