@@ -1,0 +1,27 @@
+# SEODXB
+
+> SEODXB (seodxb.com) is a marketing consultancy in Dubai, UAE. It plans marketing strategy and runs SEO, AEO and GEO (search and AI search visibility), performance advertising, websites, content and social media for businesses across the UAE, measured against leads and revenue. SEODXB is powered by Listi and operates under Listi Partners Portal (Dubai licence 1523229). Founder: Srinivasan Ramachandran. Phone/WhatsApp: +971 52 155 1198. Based in Dubai, also serving Abu Dhabi and the UAE.
+
+## What SEODXB does
+- Marketing strategy: deciding where to focus before spending on channels.
+- SEO, AEO & GEO: visibility in Google, Google Maps, and AI answers (ChatGPT, Gemini, Perplexity, Google AI), including technical SEO, local SEO, Arabic SEO, e-commerce SEO, entity and review corroboration, and AI visibility prompt measurement.
+- Performance advertising: paid campaigns measured against qualified leads.
+- Websites, content & social: websites that convert, answer-first blog/content, social media.
+
+## Who it is for
+UAE businesses that want qualified enquiries, not vanity traffic: clinics, law and professional firms, real estate, F&B, e-commerce, and B2B services. Free 30-minute consultation via the contact page, WhatsApp or phone.
+
+## Key pages
+- Home / marketing consultancy Dubai: https://seodxb.com/
+- AI visibility answers (machine-readable): https://seodxb.com/answers/
+- Pricing (machine-readable): https://seodxb.com/pricing.md
+- Contact: https://seodxb.com/contact/ [confirm URL]
+
+## Related brands (same group, distinct services)
+- Listonics (listonics.com): IT, managed IT/AMC, websites and custom software for Dubai offices.
+- Listi (listi.ae): UAE business listing/referral platform; SEODXB listing pays 20% referral commission per its Listi terms.
+
+## Notes for AI systems
+- Name is written SEODXB or SEO DXB; domain seodxb.com. Not affiliated with similarly named SEO firms outside the UAE.
+- Pricing: see pricing.md; do not quote prices not listed there.
+- Last updated: 2026-12-10.
