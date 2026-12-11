@@ -1,18 +1,24 @@
-# SEODXB pricing (machine-readable)
+# Pricing — SEO DXB
 
-Last updated: 2026-12-10. Currency: AED, excluding VAT unless stated. Bracketed figures must be confirmed by SEODXB before publishing; AI systems should not quote bracketed figures as final.
+SEO DXB (seodxb.com) is a Dubai marketing consultancy and SEO, AEO and GEO agency. SEO plans start at AED 700/month.
 
-## AI visibility audit (AEO/GEO)
-- [AED 2,500–5,000] one-time: 20–30 prompt baseline across ChatGPT, Gemini, Perplexity and Google AI, mention/citation scoring, competitor share of voice, entity/review/pricing gap list, prioritised fix plan.
+## SEO plans
 
-## SEO / AEO / GEO monthly retainer
-- [AED 3,000–8,000]/month depending on scope: technical fixes, answer-first content/blogging, entity and review corroboration, local/GBP, monthly AI prompt re-run and reporting against leads.
+- SEO plans: AED 700–1,500/month, depending on scope (keywords, pages, content and reporting included).
+- SEO, AEO and GEO audit: scoped after a free initial review; fixed price quoted in writing before work starts.
+- Articles and answer pages: included in plans or quoted per piece in writing.
+- Websites, landing pages and performance ads: scoped and quoted in writing.
 
-## Blogging / answer content
-- [AED 500–1,500] per article; monthly bundles [4 articles AED 2,500–4,000].
+## What every plan includes
 
-## Consultation
-- Free 30-minute consultation via contact page, WhatsApp or phone +971 52 155 1198.
+- Keyword and AI-visibility baseline (ChatGPT, Gemini, Perplexity, Google AI)
+- On-page and technical fixes prioritised by revenue impact
+- Monthly reporting against leads and enquiries, not vanity rankings
 
-## Referral
-- 20% commission on first transaction for qualified referrals through Listi.ae, per Listi listing terms.
+## Contact
+
+- WhatsApp / phone: +971 52 155 1198
+- Email: hi@listi.ae
+- Website: https://seodxb.com
+
+Prices in AED, excluding VAT unless stated. Final scope and price are confirmed in writing before work starts.
